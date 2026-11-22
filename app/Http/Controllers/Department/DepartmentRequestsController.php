@@ -68,7 +68,7 @@ class DepartmentRequestsController extends Controller
 
         $dept = auth('dept')->user();
 
-        $borrow = DepartmentScope::requests()->with(['equipment'])
+        $borrow = DepartmentScope::requests()->with(['equipment', 'user'])
             ->whereKey($data['request_id'])
             ->first();
 
@@ -77,6 +77,13 @@ class DepartmentRequestsController extends Controller
                 'success' => false,
                 'message' => 'Borrow request not found for your department.',
             ], 404);
+        }
+
+        if ($data['status'] === 'Approved' && !$borrow->borrowerInEquipmentDepartment()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This borrower is not from the department that owns this equipment, so the request cannot be approved. Please reject it instead.',
+            ], 403);
         }
 
         if ($borrow->dept_status !== 'Pending') {

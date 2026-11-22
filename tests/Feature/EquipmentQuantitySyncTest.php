@@ -357,6 +357,10 @@ class EquipmentQuantitySyncTest extends TestCase
             'department_id' => $otherDepartment->department_id,
         ]);
 
+        // Borrowers only request their own department's equipment, so the
+        // request comes from a COE borrower.
+        $this->user->update(['department_id' => $otherDepartment->department_id]);
+
         $requestId = $this->submitBorrowRequest($equipment);
 
         $this->deptReview($requestId, 'Approved')->assertStatus(404);

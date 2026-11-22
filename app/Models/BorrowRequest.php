@@ -168,6 +168,18 @@ class BorrowRequest extends Model
         return $this->equipment_classification === Equipment::CLASS_EXPENSIVE;
     }
 
+    /**
+     * Borrowers may only borrow their own department's equipment. False for a
+     * request whose borrower and equipment belong to different departments
+     * (or have none), so staff can still reject it but never approve it.
+     */
+    public function borrowerInEquipmentDepartment(): bool
+    {
+        $userDept = (int) ($this->user?->department_id ?? 0);
+
+        return $userDept > 0 && $userDept === (int) ($this->equipment?->department_id ?? 0);
+    }
+
     /** Classification this request was submitted under (NULL counts as Not Expensive). */
     public function classificationLabel(): string
     {

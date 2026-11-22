@@ -29,8 +29,10 @@ class UserEquipmentController extends Controller
     {
         $dbCategories = EquipmentCategory::orderBy('category_name')->get();
 
-        // Retired equipment is no longer lent, so borrowers don't see it.
+        // Borrowers see only their own department's equipment (none without a
+        // department), and retired equipment is no longer lent.
         $dbEquipment = Equipment::with(['category', 'department'])
+            ->forDepartment((int) auth('user')->user()->department_id)
             ->inService()
             ->orderByDesc('equipment_id')
             ->get();
@@ -177,8 +179,13 @@ class UserEquipmentController extends Controller
 
         $quantity = (int) ($data['quantity'] ?? 1);
 
-        $result = DB::transaction(function () use ($request, $data, $userId, $instructorName, $from, $to, $quantity) {
+        $departmentId = (int) auth('user')->user()->department_id;
+
+        $result = DB::transaction(function () use ($request, $data, $userId, $departmentId, $instructorName, $from, $to, $quantity) {
+            // Another department's equipment is treated as not found, so a
+            // direct request can't borrow it or learn that it exists.
             $equipment = Equipment::where('equipment_id', $data['equipment_id'])
+                ->forDepartment($departmentId)
                 ->lockForUpdate()
                 ->first();
 

@@ -68,9 +68,16 @@ class AdminRequestsController extends Controller
             ], 400);
         }
 
-        $borrow = BorrowRequest::with('equipment')->find($data['request_id']);
+        $borrow = BorrowRequest::with(['equipment', 'user'])->find($data['request_id']);
         if (!$borrow || !$borrow->equipment) {
             return response()->json(['success' => false, 'message' => 'Borrow request not found.'], 404);
+        }
+
+        if ($data['status'] === 'Approved' && !$borrow->borrowerInEquipmentDepartment()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This borrower is not from the department that owns this equipment, so the request cannot be approved. Please reject it instead.',
+            ], 403);
         }
 
         // Not Expensive requests are handled by the department alone.
