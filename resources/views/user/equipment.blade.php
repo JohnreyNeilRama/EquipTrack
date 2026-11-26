@@ -261,15 +261,7 @@
         </div>
     </div>
     {{-- EquipTrack's own message (same look as My Requests) for results and errors --}}
-    <div class="toast-notification" id="equipmentToast" role="status" aria-live="polite">
-        <div class="toast-content">
-            <i class="fa-solid fa-circle-check toast-icon"></i>
-            <div class="toast-message">
-                <span class="toast-title"></span>
-                <span class="toast-desc"></span>
-            </div>
-        </div>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 @push('scripts')
@@ -418,19 +410,9 @@
             note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
 
-        const equipmentToast = document.getElementById('equipmentToast');
-        let toastTimer = null;
+        // The layout's shared toast (js/toast.js).
         function showToast(title, message, type = 'success') {
-            const ok = type === 'success';
-            const icon = equipmentToast.querySelector('.toast-icon');
-            equipmentToast.querySelector('.toast-title').textContent = title;
-            equipmentToast.querySelector('.toast-desc').textContent = message;
-            icon.className = 'fa-solid ' + (ok ? 'fa-circle-check' : 'fa-circle-xmark') + ' toast-icon';
-            icon.style.color = ok ? '#10b981' : '#ef4444';
-            equipmentToast.querySelector('.toast-content').style.borderLeft = '4px solid ' + (ok ? '#10b981' : '#ef4444');
-            equipmentToast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => equipmentToast.classList.remove('show'), 5000);
+            window.EquipToast.show(title, message, ['success', 'error', 'warning', 'info'].includes(type) ? type : 'error');
         }
 
         // Typing or picking again clears the message for that mistake.

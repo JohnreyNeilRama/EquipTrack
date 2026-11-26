@@ -112,7 +112,7 @@
         <img src="" alt="Full-size proof photo" id="lightboxImg">
     </div>
 
-    <div class="pp-toast" id="ppToast" role="status" hidden></div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 @push('scripts')
@@ -155,13 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return String(value).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
     }
 
+    // The layout's shared toast (js/toast.js).
     function toast(message, ok = true) {
-        const el = $('ppToast');
-        el.textContent = message;
-        el.className = 'pp-toast ' + (ok ? 'is-ok' : 'is-error');
-        el.hidden = false;
-        clearTimeout(toast.timer);
-        toast.timer = setTimeout(() => { el.hidden = true; }, 4500);
+        window.EquipToast.show(ok ? 'Success' : 'Error', message, ok ? 'success' : 'error');
     }
 
     // ------------------------------------------------------------------

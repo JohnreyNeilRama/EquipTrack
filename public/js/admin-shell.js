@@ -101,6 +101,11 @@ if (userProfileDropdown && dropdownMenu) {
 
 // Show Toast Function
 function showNotification(title, message, type = 'success') {
+    // Pages that load the shared toast (js/toast.js) show it above every modal.
+    if (window.EquipToast) {
+        window.EquipToast.show(title, message, type);
+        return;
+    }
     if (!toast) return;
     toastTitle.textContent = title;
     toastMsg.textContent = message;

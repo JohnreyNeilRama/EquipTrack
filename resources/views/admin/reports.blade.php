@@ -294,18 +294,7 @@
             </div>
         </section>
     </div>
-<!-- Toast Success Notification Container -->
-    <div class="toast-notification" id="toastNotification">
-        <div class="toast-content">
-            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(16, 185, 129, 0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 16px;" id="reportToastIcon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 2px;">
-                <span style="font-weight: 700; font-size: 14px; color: var(--text-main);" id="reportToastTitle">Notification Title</span>
-                <span style="font-size: 12px; color: var(--text-muted);" id="toastMessage">Notification details message goes here.</span>
-            </div>
-        </div>
-    </div>
+{{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 
     <!-- Scripts -->
 @endsection
@@ -339,7 +328,6 @@
     let recentPage = 1;
     let monthlyChart = null;
     let categoryChart = null;
-    let toastTimeout;
     let loadSeq = 0;
 
     const byId = (id) => document.getElementById(id);
@@ -397,25 +385,9 @@
     }
 
     // Toast (supports success / info / error)
+    // The layout's shared toast (js/toast.js).
     function toast(title, message, type) {
-        const box = byId('toastNotification');
-        const icon = byId('reportToastIcon');
-        clearTimeout(toastTimeout);
-        byId('reportToastTitle').textContent = title;
-        byId('toastMessage').textContent = message;
-
-        const styles = {
-            success: ['rgba(16, 185, 129, 0.1)', '#10b981', 'fa-circle-check'],
-            info: ['rgba(59, 130, 246, 0.1)', '#3b82f6', 'fa-circle-info'],
-            error: ['rgba(239, 68, 68, 0.1)', '#ef4444', 'fa-circle-xmark']
-        };
-        const style = styles[type] || styles.success;
-        icon.style.backgroundColor = style[0];
-        icon.style.color = style[1];
-        icon.innerHTML = '<i class="fa-solid ' + style[2] + '"></i>';
-
-        box.classList.add('show');
-        toastTimeout = setTimeout(() => box.classList.remove('show'), 4000);
+        window.EquipToast.show(title, message, type || 'success');
     }
     window.showNotification = toast;
 

@@ -439,23 +439,9 @@
 
             // User dropdown toggling
 
-            // Toast feedback notification
+            // Toast feedback notification: the layout's shared toast (js/toast.js)
             function showNotification(title, message, type = 'success') {
-                toastTitle.textContent = title;
-                toastMsg.textContent = message;
-                if (type === 'success') {
-                    toastIcon.className = 'fa-solid fa-circle-check toast-icon';
-                    toastIcon.style.color = '#10b981';
-                    document.querySelector('.toast-content').style.borderLeft = '4px solid #10b981';
-                } else {
-                    toastIcon.className = 'fa-solid fa-circle-xmark toast-icon';
-                    toastIcon.style.color = '#ef4444';
-                    document.querySelector('.toast-content').style.borderLeft = '4px solid #ef4444';
-                }
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 3500);
+                window.showNotification(title, message, type);
             }
 
             // "Remind": sends the borrower a return reminder (notification + email),

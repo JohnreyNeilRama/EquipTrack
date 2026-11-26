@@ -193,16 +193,7 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast-notification" id="toast">
-        <div class="toast-content">
-            <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
-            <div class="toast-message">
-                <span class="toast-title" id="toastTitle">Success</span>
-                <span class="toast-desc" id="toastMsg">Action processed successfully!</span>
-            </div>
-        </div>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 
     <!-- Interactivity -->
     
@@ -263,11 +254,6 @@
             const viewDeleteBtn = document.getElementById('viewDeleteBtn');
             let viewedItemId = null;
 
-            // Toast
-            const toast = document.getElementById('toast');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastTitle = document.getElementById('toastTitle');
-            const toastMsg = document.getElementById('toastMsg');
 
             // Equipment data: the shared `equipment` records, scoped by the server
             // to this department account, so admin assignments, edits and
@@ -393,25 +379,9 @@
             filterCategorySelect.addEventListener('change', filterEquipment);
             filterStatusSelect.addEventListener('change', filterEquipment);
 
-            // Toast Helper
+            // Toast Helper: the layout's shared toast (js/toast.js)
             function showNotification(title, message, type = 'success') {
-                toastTitle.textContent = title;
-                toastMsg.textContent = message;
-                
-                if (type === 'success') {
-                    toastIcon.className = 'fa-solid fa-circle-check toast-icon';
-                    toastIcon.style.color = '#10b981';
-                    document.querySelector('.toast-content').style.borderLeft = '4px solid #10b981';
-                } else {
-                    toastIcon.className = 'fa-solid fa-circle-xmark toast-icon';
-                    toastIcon.style.color = '#ef4444';
-                    document.querySelector('.toast-content').style.borderLeft = '4px solid #ef4444';
-                }
-                
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 3500);
+                window.EquipToast.show(title, message, type);
             }
 
             // Add / Edit window: photo uploader, checks and saving are shared

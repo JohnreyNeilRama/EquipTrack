@@ -48,6 +48,8 @@
     <link rel="stylesheet" href="{{ asset('css/mobile-shell.css') }}?v={{ filemtime(public_path('css/mobile-shell.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/mobile-staff.css') }}?v={{ filemtime(public_path('css/mobile-staff.css')) }}">
     <link rel="stylesheet" href="{{ asset('admin/css/adminmobile.css') }}?v={{ filemtime(public_path('admin/css/adminmobile.css')) }}">
+    {{-- Popup messages (success, error, warning, info), above every modal form --}}
+    <link rel="stylesheet" href="{{ asset('css/toast.css') }}?v={{ filemtime(public_path('css/toast.css')) }}">
     <link rel="stylesheet" href="{{ asset('vendor/fonts/inter/inter.css') }}?v=5.3.0">
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}?v=6.4.0">
     <script>
@@ -171,23 +173,14 @@
         @yield('content')
     </main>
 
-    {{-- Success Toast Notification --}}
-    <div class="toast-notification" id="toast">
-        <div class="toast-content">
-            <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
-            <div class="toast-message">
-                <span class="toast-title" id="toastTitle">Success</span>
-                <span class="toast-desc" id="toastMsg">Action processed successfully!</span>
-            </div>
-        </div>
-    </div>
-
-    {{-- Shared scripts: banner date, theme, dropdown, avatar sync, toast --}}
+    {{-- Shared scripts: popup messages (js/toast.js, used by showNotification),
+         banner date, theme, dropdown, avatar sync --}}
     <script>
         window.navAvatarDbValue = @json($adminAvatar);
         window.navInitials = @json($adminInitials);
     </script>
-    <script src="{{ asset('js/admin-shell.js') }}"></script>
+    <script src="{{ asset('js/toast.js') }}?v={{ filemtime(public_path('js/toast.js')) }}"></script>
+    <script src="{{ asset('js/admin-shell.js') }}?v={{ filemtime(public_path('js/admin-shell.js')) }}"></script>
     <script src="{{ asset('js/user-notifications.js') }}?v={{ filemtime(public_path('js/user-notifications.js')) }}"></script>
     <script src="{{ asset('js/mobile-nav.js') }}?v={{ filemtime(public_path('js/mobile-nav.js')) }}"></script>
     {{-- EquipTrack's own confirmation window (window.equipConfirm), instead of the browser's pop-up --}}

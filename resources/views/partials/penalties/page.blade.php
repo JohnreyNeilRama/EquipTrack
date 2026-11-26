@@ -209,15 +209,3 @@
         </div>
     </div>
 
-    @unless ($isAdmin)
-        {{-- The department layout has no toast; showNotification (admin-shell.js) uses this one. --}}
-        <div class="toast-notification" id="toast">
-            <div class="toast-content">
-                <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
-                <div class="toast-message">
-                    <span class="toast-title" id="toastTitle">Success</span>
-                    <span class="toast-desc" id="toastMsg">Action processed successfully!</span>
-                </div>
-            </div>
-        </div>
-    @endunless

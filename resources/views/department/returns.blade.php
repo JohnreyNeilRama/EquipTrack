@@ -1127,15 +1127,7 @@
     </div>
 
     {{-- Toast Notification (the department layout has none; used by showNotification) --}}
-    <div class="toast-notification" id="toast">
-        <div class="toast-content">
-            <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
-            <div class="toast-message">
-                <span class="toast-title" id="toastTitle">Success</span>
-                <span class="toast-desc" id="toastMsg">Action processed successfully!</span>
-            </div>
-        </div>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 @push('scripts')

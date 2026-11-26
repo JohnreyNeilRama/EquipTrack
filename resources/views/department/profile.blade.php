@@ -180,11 +180,7 @@
         </div>
     </div>
 
-    {{-- Toast Notification (same look as the User profile's) --}}
-    <div class="toast-notification" id="toastNotif" role="status" aria-live="polite" style="position: fixed; bottom: 24px; right: 24px; background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 9999;">
-        <i class="fa-solid fa-circle-check" id="toastIcon" style="color: #10b981;" aria-hidden="true"></i>
-        <span id="toastMsg">Profile updated successfully.</span>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
     <form id="logoutForm" method="POST" action="{{ route('logout') }}" style="display:none;">@csrf</form>
 @endsection
 
@@ -197,23 +193,10 @@
         const CSRF_TOKEN = @json(csrf_token());
         const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 
-        // Toast: success (green check) or error (red alert)
-        let toastTimer = null;
+        // Toast: success (green check) or error (red alert), the layout's shared toast (js/toast.js)
         function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toastNotif');
-            const toastMsg = document.getElementById('toastMsg');
-            const toastIcon = document.getElementById('toastIcon');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = msg;
-            toast.classList.toggle('is-error', type === 'error');
-            toastIcon.className = type === 'error' ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
-            toast.style.opacity = '1';
-            toast.style.visibility = 'visible';
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.visibility = 'hidden';
-            }, 3500);
+            const error = type === 'error';
+            window.EquipToast.show(error ? 'Error' : 'Success', msg, error ? 'error' : 'success');
         }
 
         // Reads a JSON reply even for 4xx responses, so Laravel's validation

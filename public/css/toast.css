@@ -1,0 +1,175 @@
+/* ==========================================================================
+   EquipTrack toast notifications (public/js/toast.js)
+
+   One stack of popup messages for success, error, warning and info, in the
+   bottom-right corner (newest closest to the bottom edge). It sits above
+   every modal form (.modal-overlay 9999) and the confirmation window
+   (10002), so a message shown while a form is open is never hidden behind
+   it. While an open form would be covered (its Save / Cancel buttons are at
+   the bottom), toast.js moves the stack to the bottom-left (.is-left).
+   ========================================================================== */
+
+.et-toast-stack {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column-reverse; /* newest (first child) at the bottom */
+    gap: 10px;
+    width: 380px;
+    max-width: calc(100vw - 48px);
+    pointer-events: none; /* only the toasts themselves catch the mouse */
+}
+
+.et-toast-stack.is-left {
+    right: auto;
+    left: 24px;
+}
+
+.et-toast {
+    --et-accent: #10b981;
+    --et-accent-soft: rgba(16, 185, 129, 0.12);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 40px 16px 16px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-left: 4px solid var(--et-accent);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.et-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.et-toast.is-leaving {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.et-toast--success { --et-accent: #10b981; --et-accent-soft: rgba(16, 185, 129, 0.12); }
+.et-toast--error   { --et-accent: #ef4444; --et-accent-soft: rgba(239, 68, 68, 0.12); }
+.et-toast--warning { --et-accent: #f59e0b; --et-accent-soft: rgba(245, 158, 11, 0.14); }
+.et-toast--info    { --et-accent: #3b82f6; --et-accent-soft: rgba(59, 130, 246, 0.12); }
+
+.et-toast__icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: var(--et-accent);
+    background: var(--et-accent-soft);
+}
+
+.et-toast__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 1px;
+}
+
+.et-toast__title {
+    font-size: var(--fs-body, 14px);
+    font-weight: 700;
+    color: var(--text-main, #333333);
+    line-height: 1.35;
+}
+
+.et-toast__message {
+    font-size: var(--fs-label, 13px);
+    font-weight: 500;
+    color: var(--text-muted, #666666);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.et-toast__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted, #666666);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.et-toast__close:hover,
+.et-toast__close:focus-visible {
+    background: var(--et-accent-soft);
+    color: var(--text-main, #333333);
+    outline: none;
+}
+
+/* Countdown bar: shrinks while the toast waits to close, and stops while
+   the mouse is over the toast (the timer in toast.js pauses too). */
+.et-toast__bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--et-accent);
+    opacity: 0.55;
+    transform-origin: left center;
+    animation: et-toast-countdown var(--et-duration, 5000ms) linear forwards;
+}
+
+.et-toast:hover .et-toast__bar,
+.et-toast:focus-within .et-toast__bar {
+    animation-play-state: paused;
+}
+
+@keyframes et-toast-countdown {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+.dark-theme .et-toast {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Phones: full width along the bottom (above the home bar on iPhones). */
+@media (max-width: 640px) {
+    .et-toast-stack,
+    .et-toast-stack.is-left {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .et-toast,
+    .et-toast.is-leaving {
+        transition: opacity 0.15s linear;
+        transform: none;
+    }
+    .et-toast__bar {
+        animation: none;
+    }
+}

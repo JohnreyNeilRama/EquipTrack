@@ -46,6 +46,8 @@
     {{-- Phones: slide-in menu, full-width pages and compact top bar (shared
          with the Department layout), then the User pages' own phone rules --}}
     <link rel="stylesheet" href="{{ asset('css/mobile-shell.css') }}?v={{ filemtime(public_path('css/mobile-shell.css')) }}">
+    {{-- Popup messages (success, error, warning, info), above every modal form --}}
+    <link rel="stylesheet" href="{{ asset('css/toast.css') }}?v={{ filemtime(public_path('css/toast.css')) }}">
     <link rel="stylesheet" href="{{ asset('user/css/usermobile.css') }}?v={{ filemtime(public_path('user/css/usermobile.css')) }}">
     <link rel="stylesheet" href="{{ asset('vendor/fonts/inter/inter.css') }}?v=5.3.0">
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}?v=6.4.0">
@@ -160,13 +162,13 @@
         @yield('content')
     </main>
 
-    {{-- Toast only exists on admin pages; user/dept pages ship their own toastNotif markup --}}
-
+    {{-- Popup messages: the shared toast (js/toast.js), used by showNotification() and each page's own toast function --}}
     <script>
         window.navAvatarDbValue = @json($u?->profile_image);
         window.navInitials = @json($u?->initials() ?? 'US');
     </script>
-    <script src="{{ asset('js/admin-shell.js') }}"></script>
+    <script src="{{ asset('js/toast.js') }}?v={{ filemtime(public_path('js/toast.js')) }}"></script>
+    <script src="{{ asset('js/admin-shell.js') }}?v={{ filemtime(public_path('js/admin-shell.js')) }}"></script>
     <script src="{{ asset('js/user-notifications.js') }}?v={{ filemtime(public_path('js/user-notifications.js')) }}"></script>
     <script src="{{ asset('js/mobile-nav.js') }}?v={{ filemtime(public_path('js/mobile-nav.js')) }}"></script>
     @stack('scripts')

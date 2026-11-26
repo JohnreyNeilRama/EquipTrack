@@ -194,16 +194,7 @@
         </div>
     </div>
 
-    <!-- Toast Success Notification -->
-    <div class="toast-notification" id="successToast">
-        <div class="toast-content">
-            <i class="fa-solid fa-circle-check toast-icon"></i>
-            <div class="toast-message">
-                <span class="toast-title">Success</span>
-                <span class="toast-desc" id="toastDescMsg">Equipment returned successfully!</span>
-            </div>
-        </div>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 
@@ -213,41 +204,19 @@
         const returnModal = document.getElementById('returnModal');
         const closeReturnBtn = document.getElementById('closeReturnBtn');
         const cancelReturnBtn = document.getElementById('cancelReturnBtn');
-        const successToast = document.getElementById('successToast');
         const returnForm = document.getElementById('returnForm');
         const submitReturnBtn = returnForm.querySelector('.btn-modal-submit');
 
         let activeRow = null;
-        let toastTimer = null;
 
         // Set return date to current local date
         const today = new Date();
         const formattedToday = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         document.getElementById('returnDateToday').value = formattedToday;
 
-        // Toast helper (success / error)
+        // The layout's shared toast (js/toast.js).
         function showToast(title, message, type = 'success') {
-            const toastTitle = successToast.querySelector('.toast-title');
-            const toastDesc = successToast.querySelector('.toast-desc');
-            const toastIcon = successToast.querySelector('.toast-icon');
-            const toastContent = successToast.querySelector('.toast-content');
-
-            toastTitle.textContent = title;
-            toastDesc.textContent = message;
-
-            if (type === 'success') {
-                toastIcon.className = 'fa-solid fa-circle-check toast-icon';
-                toastIcon.style.color = '#10b981';
-                toastContent.style.borderLeft = '4px solid #10b981';
-            } else {
-                toastIcon.className = 'fa-solid fa-circle-xmark toast-icon';
-                toastIcon.style.color = '#ef4444';
-                toastContent.style.borderLeft = '4px solid #ef4444';
-            }
-
-            successToast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => successToast.classList.remove('show'), 4000);
+            window.EquipToast.show(title, message, ['success', 'error', 'warning', 'info'].includes(type) ? type : 'error');
         }
 
         // Search filtering function

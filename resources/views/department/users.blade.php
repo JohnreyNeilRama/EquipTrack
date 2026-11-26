@@ -305,10 +305,7 @@
         </div>
     </div>
 
-    <div class="toast-notification" id="toastNotif" role="status" aria-live="polite">
-        <i class="fa-solid fa-circle-check" id="toastIcon" aria-hidden="true"></i>
-        <span id="toastMessage"></span>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 @push('scripts')
@@ -516,14 +513,10 @@
             let activeUserId = null;
             let formMode = null; // 'student' | 'faculty' | 'edit'
 
+            // The layout's shared toast (js/toast.js).
             function showToast(msg, type = 'success') {
-                const toast = document.getElementById('toastNotif');
-                document.getElementById('toastMessage').textContent = msg;
-                toast.classList.toggle('is-error', type === 'error');
-                document.getElementById('toastIcon').className = type === 'error' ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
-                toast.classList.add('show');
-                clearTimeout(showToast.timer);
-                showToast.timer = setTimeout(() => toast.classList.remove('show'), 3500);
+                const error = type === 'error';
+                window.EquipToast.show(error ? 'Error' : 'Success', msg, error ? 'error' : 'success');
             }
 
             function firstError(data, fallback) {

@@ -246,18 +246,7 @@
         </div>
     </div>
 
-<!-- Toast Success Notification Container -->
-    <div class="toast-notification" id="toastNotification">
-        <div class="toast-content">
-            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(16, 185, 129, 0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 16px;" id="toastIconBox">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 2px;">
-                <span style="font-weight: 700; font-size: 14px; color: var(--text-main);" id="toastTitleText">Notification Title</span>
-                <span style="font-size: 12px; color: var(--text-muted);" id="toastMessageText">Notification details message goes here.</span>
-            </div>
-        </div>
-    </div>
+{{-- Popup messages: the layout's shared toast (js/toast.js) --}}
 @endsection
 
 @push('scripts')
@@ -304,18 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return 'badge-blue';
     }
 
+    // The layout's shared toast (js/toast.js).
     function showToast(title, message, type) {
-        const box = $('toastIconBox');
-        $('toastTitleText').textContent = title;
-        $('toastMessageText').textContent = message;
-        const ok = type === 'success';
-        box.style.backgroundColor = ok ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)';
-        box.style.color = ok ? '#10b981' : '#ef4444';
-        box.innerHTML = ok ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-circle-xmark"></i>';
-        const toast = $('toastNotification');
-        toast.classList.add('show');
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => toast.classList.remove('show'), 4000);
+        showNotification(title, message, type === 'success' ? 'success' : 'error');
     }
 
     function queryString(includePage) {

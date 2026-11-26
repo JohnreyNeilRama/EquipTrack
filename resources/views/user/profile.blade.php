@@ -174,10 +174,7 @@
     </div>
 
     {{-- Toast Notification --}}
-    <div class="toast-notification" id="toastNotif" role="status" aria-live="polite" style="position: fixed; bottom: 24px; right: 24px; background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 9999;">
-        <i class="fa-solid fa-circle-check" id="toastIcon" style="color: #10b981; flex-shrink: 0;"></i>
-        <span id="toastMsg">Profile picture updated successfully!</span>
-    </div>
+    {{-- Popup messages: the layout's shared toast (js/toast.js) --}}
     <form id="logoutForm" method="POST" action="{{ route('logout') }}" style="display:none;">@csrf</form>
 @endsection
 
@@ -441,25 +438,9 @@
         });
 
         // Toast Helper: green check for success, red cross for errors
-        let toastTimer = null;
+        // The layout's shared toast (js/toast.js).
         function showToast(msg, ok = true) {
-            const toast = document.getElementById('toastNotif');
-            const toastMsg = document.getElementById('toastMsg');
-            const toastIcon = document.getElementById('toastIcon');
-            if (toast && toastMsg) {
-                toastMsg.textContent = msg;
-                if (toastIcon) {
-                    toastIcon.className = 'fa-solid ' + (ok ? 'fa-circle-check' : 'fa-circle-xmark');
-                    toastIcon.style.color = ok ? '#10b981' : '#f87171';
-                }
-                toast.style.opacity = '1';
-                toast.style.visibility = 'visible';
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.visibility = 'hidden';
-                }, ok ? 3500 : 5000);
-            }
+            window.EquipToast.show(ok ? 'Success' : 'Error', msg, ok ? 'success' : 'error');
         }
     });
 </script>
